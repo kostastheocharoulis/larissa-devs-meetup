@@ -89,6 +89,34 @@
     margin: 0 0 18px;
     text-transform: uppercase;
   }
+  .bazaar-card{
+    position:absolute; z-index:3; right:6%; top:50%; transform:translateY(-58%) rotate(2deg);
+    width:300px; padding:22px 22px 20px; border-radius:var(--radius);
+    background:var(--ink); color:#fff; text-decoration:none;
+    border:1px solid rgba(255,255,255,.14); box-shadow:0 18px 40px rgba(0,0,0,.35);
+    font-family:'JetBrains Mono',monospace; transition:transform .2s ease;
+  }
+  .bazaar-card:hover{ transform:translateY(-60%) rotate(0deg); }
+  .bazaar-card .bz-eyebrow{ font-size:12px; color:var(--steel); }
+  .bazaar-card .bz-title{ font-family:'Inter',sans-serif; font-weight:800; font-size:26px; line-height:1.15; margin:8px 0 10px; letter-spacing:-.02em; }
+  .bazaar-card .bz-text{ font-size:13px; line-height:1.55; color:#d7dde2; margin:0 0 16px; }
+  .bazaar-card .bz-cta{ display:inline-flex; gap:8px; align-items:center; background:var(--red); color:#fff; font-weight:700; font-size:13px; padding:10px 14px; border-radius:9px; }
+  .bazaar-card.bz-bottom{ display:none; }
+  @media (max-width: 1100px){
+    .bazaar-card.bz-top{ display:none; }
+    .bazaar-card.bz-bottom{ display:block; position:relative; right:auto; top:auto; transform:none; width:auto; max-width:640px; margin:0 auto 40px; box-sizing:border-box; }
+    .bazaar-card.bz-bottom:hover{ transform:none; }
+  }
+  .bz-modal{ position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(15,19,24,.72); backdrop-filter:blur(4px); }
+  .bz-modal.open{ display:flex; }
+  .bz-modal-box{ position:relative; max-width:440px; width:100%; background:var(--ink); color:#fff; border-radius:var(--radius); padding:32px 28px 26px; border:1px solid rgba(255,255,255,.12); box-shadow:0 24px 60px rgba(0,0,0,.45); font-family:'JetBrains Mono',monospace; text-align:center; }
+  .bz-modal-box .bz-ok{ color:#8FD8AF; font-size:13px; }
+  .bz-modal-box h2{ font-family:'Inter',sans-serif; font-size:30px; line-height:1.15; margin:12px 0; font-weight:800; letter-spacing:-.02em; }
+  .bz-modal-box h2 span{ color:var(--red); }
+  .bz-modal-box p{ font-size:14px; line-height:1.6; color:#d7dde2; margin:0 0 22px; }
+  .bz-modal-box .bz-cta{ display:inline-flex; gap:8px; align-items:center; background:var(--red); color:#fff; text-decoration:none; font-weight:700; font-size:15px; padding:13px 20px; border-radius:10px; }
+  .bz-close{ position:absolute; top:10px; right:12px; background:none; border:0; color:#9aa6b0; font-size:22px; cursor:pointer; }
+  .bz-later{ display:block; margin:14px auto 0; background:none; border:0; color:#9aa6b0; font:inherit; font-size:12px; cursor:pointer; text-decoration:underline; }
   .hero p.tagline{
     font-family:'JetBrains Mono', monospace;
     color: var(--paper);
@@ -301,6 +329,12 @@ static void Characters(void *voidContext,
       <h1>Larissa<br>Devs<br>Meetup</h1>
       <p class="tagline">Πες μας τι πήγε καλά, τι όχι, και τι θες να δεις στο επόμενα meetup.<span class="cursor"></span></p>
     </div>
+    <a class="bazaar-card bz-top" href="https://larissa-devs-bazaar.vercel.app">
+      <div class="bz-eyebrow">$ open bazaar</div>
+      <div class="bz-title">Δες και το bazaar της κοινότητάς μας</div>
+      <p class="bz-text">Μπλούζες και κούπες larissa-devs. Κάνε την προπαραγγελία σου.</p>
+      <span class="bz-cta">🛍 Πάμε στο bazaar →</span>
+    </a>
   </div>
 
   <div class="wrap">
@@ -457,9 +491,32 @@ static void Characters(void *voidContext,
     </div>
   </div>
 
+  <div style="padding:0 20px">
+      <a class="bazaar-card bz-bottom" href="https://larissa-devs-bazaar.vercel.app">
+        <div class="bz-eyebrow">$ open bazaar</div>
+        <div class="bz-title">Δες και το bazaar της κοινότητάς μας</div>
+        <p class="bz-text">Μπλούζες και κούπες larissa-devs. Κάνε την προπαραγγελία σου.</p>
+        <span class="bz-cta">🛍 Πάμε στο bazaar →</span>
+      </a>
+  </div>
+
   <footer>// Larissa Devs Meetup — Aug 2026</footer>
 
+  <div class="bz-modal" id="bzModal" role="dialog" aria-modal="true" aria-labelledby="bzTitle">
+    <div class="bz-modal-box">
+      <button class="bz-close" type="button" aria-label="Κλείσιμο" onclick="closeBazaar()">×</button>
+      <div class="bz-ok">$ status → 200 OK ✅ η φόρμα στάλθηκε</div>
+      <h2 id="bzTitle">Μη χάσεις το <span>bazaar</span> της ομάδας μας</h2>
+      <p>Μπλούζες και κούπες larissa-devs σε προπαραγγελία. Διάλεξε σχέδιο πριν κλείσουν οι παραγγελίες.</p>
+      <a class="bz-cta" href="https://larissa-devs-bazaar.vercel.app">🛍 Δες το bazaar →</a>
+      <button class="bz-later" type="button" onclick="closeBazaar()">ίσως αργότερα</button>
+    </div>
+  </div>
 <script>
+  function openBazaar(){ document.getElementById("bzModal").classList.add("open"); }
+  function closeBazaar(){ document.getElementById("bzModal").classList.remove("open"); }
+  document.addEventListener("keydown", e => { if(e.key === "Escape") closeBazaar(); });
+  document.getElementById("bzModal").addEventListener("click", e => { if(e.target.id === "bzModal") closeBazaar(); });
   // ---- CONFIG ----
   // Δωρεάν, χωρίς όριο υποβολών: Google Sheets μέσω Apps Script Web App.
   // Δες τις οδηγίες setup που θα σου στείλω στο chat για να πάρεις το δικό σου URL.
@@ -622,6 +679,7 @@ static void Characters(void *voidContext,
       if(res.ok){
         showStatus('ok', '$ status → 200 OK  ευχαριστούμε, ' + fullname.split(' ')[0] + '! ✅');
         form.reset();
+        openBazaar();
         document.querySelectorAll('.toggle-btn.active, .chip.active').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.conditional.open').forEach(b => b.classList.remove('open'));
         state.attended = null;
